@@ -1,0 +1,14 @@
+# condor_submit_dag s2.dag
+JOB gen      gen_data.sub
+JOB stan     fit_stan.sub
+JOB solobart fit_solobart.sub
+JOB bma      fit_bma.sub
+JOB bsbhs    fit_bsbhs.sub
+JOB vcbart   fit_vcbart.sub
+JOB collect  collect.sub
+PARENT gen  CHILD stan solobart
+PARENT stan CHILD bma bsbhs vcbart
+PARENT bma bsbhs vcbart solobart CHILD collect
+RETRY stan 2
+RETRY bsbhs 1
+RETRY vcbart 1

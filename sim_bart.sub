@@ -1,0 +1,19 @@
+universe = docker
+docker_image = mhuang233/flexbart:v11
+executable = sim_bart.sh
+arguments = $(cond) $(rep) $(seed)
+
+output = logs/cluster_$(Cluster)_$(Process)_cond$(cond)_rep$(rep)_BART.out
+log = logs/cluster_$(Cluster)_$(Process)_cond$(cond)_rep$(rep)_BART.log
+error = logs/cluster_$(Cluster)_$(Process)_cond$(cond)_rep$(rep)_BART.err
+
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files = sim_data/sim_cond$(cond)_rep$(rep).RData, sim_bart.R
+transfer_output_remaps = "sim_cond$(cond)_rep$(rep)_BART.RData = results/sim_cond$(cond)_rep$(rep)_BART.RData"
+
+request_cpus = 1
+request_memory = 10 GB
+request_disk = 2 GB
+
+queue cond, rep, seed from arg_sim.txt

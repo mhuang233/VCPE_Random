@@ -1,0 +1,19 @@
+universe = docker
+docker_image = mhuang233/flexbart:v11
+requirements = (HasCHTCStaging == true)
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+executable = collect.sh
+arguments = 
+
+output = logs/collect_$(Cluster).out
+log = logs/collect_$(Cluster).log
+error = logs/collect_$(Cluster).err
+
+transfer_input_files = collect.R, data
+transfer_output_files = collect_out.tar.gz
+request_cpus = 1
+request_memory = 8 GB
+request_disk = 10 GB
+
+queue

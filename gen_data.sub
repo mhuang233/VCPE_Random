@@ -1,0 +1,19 @@
+universe = docker
+docker_image = mhuang233/flexbart:v11
+requirements = (HasCHTCStaging == true)
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+executable = gen_data.sh
+arguments = 233
+
+output = logs/gen_data_$(Cluster).out
+log = logs/gen_data_$(Cluster).log
+error = logs/gen_data_$(Cluster).err
+
+transfer_input_files = gen_data.R, inputs.RData
+transfer_output_remaps = "data_icc0.1_sigma0.1.RData = data/data_icc0.1_sigma0.1.RData; data_icc0.2_sigma0.1.RData = data/data_icc0.2_sigma0.1.RData; data_icc0.3_sigma0.1.RData = data/data_icc0.3_sigma0.1.RData; data_icc0.1_sigma10.RData = data/data_icc0.1_sigma10.RData; data_icc0.2_sigma10.RData = data/data_icc0.2_sigma10.RData; data_icc0.3_sigma10.RData = data/data_icc0.3_sigma10.RData; data_icc0.1_sigma50.RData = data/data_icc0.1_sigma50.RData; data_icc0.2_sigma50.RData = data/data_icc0.2_sigma50.RData; data_icc0.3_sigma50.RData = data/data_icc0.3_sigma50.RData; data_icc0.1_sigma100.RData = data/data_icc0.1_sigma100.RData; data_icc0.2_sigma100.RData = data/data_icc0.2_sigma100.RData; data_icc0.3_sigma100.RData = data/data_icc0.3_sigma100.RData; data_emp.RData = data/data_emp.RData"
+request_cpus = 1
+request_memory = 4 GB
+request_disk = 2 GB
+
+queue

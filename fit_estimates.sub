@@ -1,0 +1,20 @@
+universe = docker
+docker_image = mhuang233/flexbart:v11
+requirements = (HasCHTCStaging == true)
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+executable = fit_estimates.sh
+arguments =
+
+output = logs/estimates_$(Cluster).out
+log = logs/estimates_$(Cluster).log
+error = logs/estimates_$(Cluster).err
+
+transfer_input_files = fit_estimates.R, s2_utils.R, s2_stan_models.R, data/data_emp.RData
+transfer_output_files = estimates_out.tar.gz
+
+request_cpus = 4
+request_memory = 24 GB
+request_disk = 4 GB
+
+queue

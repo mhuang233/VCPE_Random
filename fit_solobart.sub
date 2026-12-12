@@ -1,0 +1,19 @@
+universe = docker
+docker_image = mhuang233/flexbart:v11
+requirements = (HasCHTCStaging == true)
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+executable = fit_solobart.sh
+arguments = $(tag) $(fold)
+
+output = logs/solobart_$(tag)_f$(fold).out
+log = logs/solobart_$(tag)_f$(fold).log
+error = logs/solobart_$(tag)_f$(fold).err
+
+transfer_input_files = fit_solobart.R, s2_utils.R, data/data_$(tag).RData
+
+request_cpus = 1
+request_memory = 8 GB
+request_disk = 2 GB
+
+queue tag, fold from args/args_cell.txt

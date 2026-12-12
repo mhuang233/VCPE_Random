@@ -1,0 +1,19 @@
+universe = docker
+docker_image = mhuang233/flexbart:v11
+requirements = (HasCHTCStaging == true)
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+executable = fit_bsbhs.sh
+arguments = $(tag) $(fold) $(mode)
+
+output = logs/bsbhs_$(tag)_f$(fold)_$(mode).out
+log = logs/bsbhs_$(tag)_f$(fold)_$(mode).log
+error = logs/bsbhs_$(tag)_f$(fold)_$(mode).err
+
+transfer_input_files = fit_bsbhs.R, s2_utils.R, s2_candidates.R, bhs_shrink.stan, data/data_$(tag).RData
+
+request_cpus = 4
+request_memory = 8 GB
+request_disk = 4 GB
+
+queue tag, fold, mode from args/args_mode.txt
